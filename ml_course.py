@@ -62,7 +62,11 @@ def run_project(csv, project, target, numerical, categorical, models, task,
     # Three simple EDA charts to inspect before training.
     fig, ax = plt.subplots(figsize=(8, 3))
     missing_counts = df.isna().sum()
-    missing_counts[missing_counts > 0].plot.barh(ax=ax)
+    if (missing_counts > 0).any():
+        missing_counts[missing_counts > 0].plot.barh(ax=ax)
+    else:
+        ax.text(0.5, 0.5, "No missing values in selected columns",
+                ha="center", va="center", transform=ax.transAxes)
     ax.set_title("Missing values")
     fig.tight_layout()
     fig.savefig(output / "01_missing_values.png")
