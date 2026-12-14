@@ -2,6 +2,9 @@
 import argparse
 from sklearn.linear_model import LinearRegression
 from sklearn.ensemble import RandomForestRegressor
+from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from ml_course import run_project
 
 def main():
