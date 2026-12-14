@@ -1,6 +1,9 @@
 """Train a used-car selling-price predictor with two regression models."""
 import argparse
 from sklearn.linear_model import LinearRegression, Ridge
+from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from ml_course import run_project
 
 def main():
